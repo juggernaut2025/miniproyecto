@@ -90,16 +90,13 @@ export const OptionCheckboxGroup = () => {
 export const SmsForm = () => {
   return (
     <Fragment>
-      <label
-        htmlFor="outlined-basic"
-        style={{ display: "block", marginBottom: "8px" }}
-      >
-        Mensaje
-      </label>
+      <label style={{ display: "block", marginBottom: "8px" }}>Mensaje</label>
       <TextField
         placeholder="Escribe mensaje"
         variant="outlined"
         sx={FieldSx}
+        autoFocus
+        onFocus={(event) => event.target.select()}
       />
     </Fragment>
   );
@@ -108,15 +105,9 @@ export const SmsForm = () => {
 export const EmailForm = () => {
   return (
     <Fragment>
-      <label
-        htmlFor="outlined-basic"
-        style={{ display: "block", marginBottom: "8px" }}
-      >
-        Asunto
-      </label>
+      <label style={{ display: "block", marginBottom: "8px" }}>Asunto</label>
       <TextField placeholder="Escribe asunto" variant="outlined" sx={FieldSx} />
       <label
-        htmlFor="outlined-basic"
         style={{ display: "block", marginBottom: "8px", marginTop: "16px" }}
       >
         Mensaje
@@ -128,6 +119,19 @@ export const EmailForm = () => {
         multiline
         rows={4}
         style={{ marginBottom: "16px" }}
+      />
+    </Fragment>
+  );
+};
+
+export const WhatsAppForm = () => {
+  return (
+    <Fragment>
+      <label style={{ display: "block", marginBottom: "8px" }}>Mensaje</label>
+      <TextField
+        placeholder="Escribe mensaje"
+        variant="outlined"
+        sx={FieldSx}
       />
     </Fragment>
   );

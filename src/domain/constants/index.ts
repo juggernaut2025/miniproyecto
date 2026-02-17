@@ -74,45 +74,92 @@ const stepsConfigs = [
   {
     type: StepType.WHATSAPP_MESSAGE,
     title: "Whatsapp",
-    dialogSx: "smsMessageDialogSx" as const,
+    returnFields: "WhatsAppForm" as const,
+    dialogSx: "whatsappMessageDialogSx" as const,
     id: 5,
   },
 ];
 
 export const stepConfigBy = keyBy(stepsConfigs, ({ type }) => type);
+//   {
+//     type: StepType.TEMPLATE_SELECTION,
+//     title: "Seleccion de Plantilla",
+//     returnFields: "OptionRadioGroup",
+//     id: 1,
+//   },
+//   {
+//     type: StepType.CHANNEL_SELECTION,
+//     title: "Seleccion de Canales",
+//     returnFields: "OptionCheckboxGroup",
+//     id: 2,
+//   },
+//   {
+//     type: StepType.SMS_MESSAGE,
+//     title: "SMS",
+//     returnFields: "SmsForm",
+//     id: 3,
+//   },
+//   {
+//     type: StepType.EMAIL_MESSAGE,
+//     title: "Correo Electronico",
+//     returnFields: "EmailForm",
+//     id: 4,
+//   },
+//   {
+//     type: StepType.WHATSAPP_MESSAGE,
+//     title: "Whatsapp",
+//     returnFields: "WhatsAppForm",
+//     id: 5,
+//   },
+// ] as const;
 
-export const stepsDefault = [
-  {
-    type: StepType.TEMPLATE_SELECTION,
-    title: "Seleccion de Plantilla",
-    returnFields: "OptionRadioGroup",
-    id: 1,
+export const templateMessages = {
+  invitacion: {
+    Sms_Whatsapp: `Hola [Nombre], te invitamos a participar 
+    en el proceso de [nombre del proceso/actividad] que se 
+    llevará a cabo el [fecha] a las [hora]. Por favor, confirma 
+    tu asistencia respondiendo a este mensaje. ¡Te esperamos!`,
+
+    Correo_Electronico_Asunto: `Invitación al proceso de [nombre del proceso]`,
+
+    Correo_Electronico_Mensaje: `
+    Estimado/a [Nombre],\\n
+    Esperamos que te encuentres bien. A través de este medio, queremos invitarte 
+    a participar en el proceso de [nombre del proceso], que se llevará a cabo el 
+    [fecha] a las [hora]. El lugar del encuentro será [dirección/sala virtual].\\n
+    Tu participación es muy importante para nosotros. Agradeceríamos que confirmes 
+    tu asistencia respondiendo a este correo.\\n
+    Quedamos atentos a cualquier consulta que puedas tener.\\n
+    Cordialmente,\\n
+     [Nombre del remitente]\\n
+     [Puesto]\\n
+     [Empresa/Organización]`,
   },
-  {
-    type: StepType.CHANNEL_SELECTION,
-    title: "Seleccion de Canales",
-    returnFields: "OptionCheckboxGroup",
-    id: 2,
+  recordatorio: {
+    Sms_Whatsapp: `Hola [Nombre], te recordamos que 
+    el proceso de [nombre del proceso/actividad] al que confirmaste 
+    tu asistencia se realizará el [fecha] a las [hora]. ¡Te esperamos puntual!`,
+
+    Correo_Electronico_Asunto: `Recordatorio del proceso de [nombre del proceso]`,
+
+    Correo_Electronico_Mensaje: `
+    Estimado/a [Nombre],\\n
+    Queremos recordarte que el proceso de [nombre del proceso], al que 
+    amablemente confirmaste tu asistencia, se realizará el [fecha] a las [hora].\\n
+    El evento tendrá lugar en [dirección/sala virtual]. 
+    Si tienes alguna duda o necesitas asistencia previa, no dudes en contactarnos.\\n
+    Te esperamos puntual.\\n
+    Saludos cordiales,\\n
+     [Nombre del remitente]\\n
+     [Puesto]\\n
+     [Empresa/Organización]`,
   },
-  {
-    type: StepType.SMS_MESSAGE,
-    title: "SMS",
-    returnFields: "SmsForm",
-    id: 3,
+  personalizado: {
+    Sms_Whatsapp: "",
+    Correo_Electronico_Asunto: "",
+    Correo_Electronico_Mensaje: "",
   },
-  {
-    type: StepType.EMAIL_MESSAGE,
-    title: "Correo Electronico",
-    returnFields: "EmailForm",
-    id: 4,
-  },
-  {
-    type: StepType.WHATSAPP_MESSAGE,
-    title: "Whatsapp",
-    returnFields: undefined,
-    id: 5,
-  },
-] as const;
+} as const;
 
 export const buttonStyles = {
   start: {
@@ -171,10 +218,28 @@ export const emailMessageDialogSx = {
   minHeight: 340,
 } as const;
 
+export const whatsappMessageDialogSx = {
+  padding: 2,
+  minWidth: 480,
+  minHeight: 203,
+} as const;
+
 export const confirmDialogSx = {
   padding: 2,
   minWidth: 180,
   minHeight: 100,
+} as const;
+
+export const summaryDialogSx = {
+  padding: 2,
+  minWidth: 480,
+  minHeight: 300,
+} as const;
+
+export const summaryDialogContentSx = {
+  display: "flex",
+  flexDirection: "column",
+  height: "100%",
 } as const;
 
 export const formLabelSx = {
@@ -189,6 +254,7 @@ export const dialogButtons = {
   back: "Atras",
   cancel: "Cancelar",
   next: "Siguiente",
+  send: "Enviar",
 } as const;
 
 export const flowDefaults: FlowState = {

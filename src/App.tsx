@@ -1,4 +1,4 @@
-import { Button, Dialog } from "@mui/material";
+import { Button, Dialog, DialogContent } from "@mui/material";
 import { Fragment, useState } from "react";
 import "./App.css";
 import { OptionFormControl } from "./components/OptionFormControl";
@@ -13,6 +13,9 @@ import {
   dialogButtons,
   confirmDialogSx,
   emailMessageDialogSx,
+  whatsappMessageDialogSx,
+  summaryDialogSx,
+  summaryDialogContentSx,
 } from "./domain/constants";
 
 interface DialogState {
@@ -29,14 +32,20 @@ interface FormState {
     | "OptionRadioGroup"
     | "OptionCheckboxGroup"
     | "SmsForm"
-    | "EmailForm";
-  dialogSx?: "startingDialogSx" | "smsMessageDialogSx" | "emailMessageDialogSx";
+    | "EmailForm"
+    | "WhatsAppForm";
+  dialogSx?:
+    | "startingDialogSx"
+    | "smsMessageDialogSx"
+    | "emailMessageDialogSx"
+    | "whatsappMessageDialogSx";
 }
 
 const dialogSxMap = {
   startingDialogSx,
   smsMessageDialogSx,
   emailMessageDialogSx,
+  whatsappMessageDialogSx,
 } as const;
 
 const channelOrder: ChannelOption[] = ["Sms", "Correo electronico", "Whatsapp"];
@@ -54,6 +63,10 @@ function App() {
   const [channelStepIndex, setChannelStepIndex] = useState(0);
 
   const [dialogState, setDialogState] = useState<DialogState>({
+    open: false,
+  });
+
+  const [summaryDialogState, setSummaryDialogState] = useState<DialogState>({
     open: false,
   });
 
@@ -96,6 +109,16 @@ function App() {
     }));
   };
 
+  const handleOpenSummaryDialog = () => {
+    setDialogState((prev) => ({
+      ...prev,
+      open: false,
+    }));
+    setSummaryDialogState({
+      open: true,
+    });
+  };
+
   const selectedChannels = channelOrder.filter((channel) =>
     flowState.channelOptions.includes(channel),
   );
@@ -111,6 +134,9 @@ function App() {
         setChannelStepIndex(0);
         handleOpenDialog(channelSteps[0]);
       }
+    } else if (currentStep === channelSteps[channelSteps.length - 1]) {
+      setDialogState((prev) => ({ ...prev, open: false }));
+      handleOpenSummaryDialog();
     } else {
       const nextIndex = channelStepIndex + 1;
       if (nextIndex < channelSteps.length) {
@@ -147,7 +173,6 @@ function App() {
           {dialogButtons.createMessage}
         </Button>
       </div>
-
       <Dialog
         open={dialogState.open}
         onClose={(event, reason) => handleCloseDialog(event, reason)}
@@ -184,9 +209,15 @@ function App() {
           <Button
             variant="contained"
             style={buttonStyles.next_send}
-            onClick={handleNext}
+            onClick={
+              currentStep === channelSteps[channelSteps.length - 1]
+                ? handleOpenSummaryDialog
+                : handleNext
+            }
           >
-            {dialogButtons.next}
+            {currentStep === channelSteps[channelSteps.length - 1]
+              ? dialogButtons.send
+              : dialogButtons.next}
           </Button>
         </div>
       </Dialog>
@@ -240,6 +271,46 @@ function App() {
             </Button>
           </div>
         </div>
+      </Dialog>
+      <Dialog
+        open={summaryDialogState.open}
+        onClose={() =>
+          setSummaryDialogState((prev) => ({
+            ...prev,
+            open: false,
+          }))
+        }
+        slotProps={{
+          paper: {
+            sx: summaryDialogSx,
+          },
+        }}
+      >
+        <DialogContent sx={summaryDialogContentSx}>
+          <p className="text-lg font-bold mb-4">Resumen</p>
+          <p>Resumen de mensajes no implementado</p>
+
+          <div
+            style={{
+              marginTop: "auto",
+              display: "flex",
+              justifyContent: "flex-end",
+            }}
+          >
+            <Button
+              variant="outlined"
+              style={buttonStyles.back_cancel}
+              onClick={() =>
+                setSummaryDialogState((prev) => ({
+                  ...prev,
+                  open: false,
+                }))
+              }
+            >
+              Cerrar
+            </Button>
+          </div>
+        </DialogContent>
       </Dialog>
     </Fragment>
   );
